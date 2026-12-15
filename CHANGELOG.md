@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-15
+
+### Changed
+
+- **Requires DSH `^0.3.0-rc.2`.** `engines.dsh` moved from `>=0.2.2-rc.3 <0.4.0` to `^0.3.0-rc.2`. The old range never matched a 0.3 prerelease: SemVer excludes a prerelease unless a comparator names the same major.minor.patch, so `0.3.0-rc.2` was refused at install and at startup even though it sat inside the stated bounds. Users still on DSH 0.2.x stay on 1.4.0.
+- **`tool-office` became `tool-document`.** DSH 0.2.3-alpha.2 renamed the package to `@deepseek-ai/dsh-tool-document`, the row to `tool-document`, and the tools to `document_render`, `document_convert`, and `document_recalculate`. The preset row, the LaTeX skill's PDF-inspection step, and the dependency matrix follow the rename; the `office` activation skill keeps its name.
+- Badges and the requirements table in both READMEs state the new range; `docs/DEPENDENCIES.md` adds a 1.5.x row to the compatibility matrix.
+
+### Verified
+
+- Every preset row resolves against 0.3.0-rc.2, and `engines.dsh` accepts it.
+- The configuration fields this preset sets all still exist in 0.3.0-rc.2: `tool-fs.applyPatch`, `tool-fs-search.sampleOverCapGlobResults`, `skill-filesystem.customSkillDirs`, `tool-todo.allowParallelInProgress`, `tool-web.fetch`/`searchTimeoutMs`, `compaction-tool-result-pruner.thresholdChars`/`headChars`/`tailChars`, `tool-subagent.provider`/`toolName`/`modelSelection`/`modelDiscovery`, `tool-subagent-control.interrupt`, `workflow-ptc.provider`.
+- Upgrade guides applied: `v0.2.3-alpha.2/office-tools-renamed-document`. Checked and not applicable: `apply-patch-default-on` (this preset states `applyPatch: false` explicitly), `upstream-skills-base-row` (the `skill` row stays enabled), `tool-registry-roots` and `subagent-model-selection-live-setting` (internal APIs, and the row config fields are unchanged), `office-single-skill` (the preset never named the per-format skills), `working-directory-tool-removed` (never mounted), and the 0.3.0 `client-ui-rewind-removed` and `cua-*` items (packages this preset never mounts).
+
 ## [1.4.0] - 2026-11-22
 
 ### Added
@@ -77,6 +91,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - Initial public snapshot of the paper-writing preset: a standing Chinese methodology prompt, 17 plugin rows, Chinese and English Plugins-page locale files, an icon, and the MIT license.
 
+[1.5.0]: https://github.com/revive/dsh-paper-mode/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/revive/dsh-paper-mode/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/revive/dsh-paper-mode/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/revive/dsh-paper-mode/compare/v1.2.0...v1.2.1

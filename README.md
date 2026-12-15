@@ -1,7 +1,7 @@
 # dsh-paper-mode
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.3%20%3C0.4.0-4b32c3)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-%5E0.3.0--rc.2-4b32c3)](https://github.com/deepseek-ai/deepseek-harness)
 [![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX%20%7C%20pdfLaTeX%20%7C%20LuaLaTeX-008080)](skills/latex-paper/SKILL.md)
 [![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)](#platforms-and-shells)
 
@@ -102,7 +102,7 @@ The shell rows are complementary: exactly one is enabled per host. The LaTeX scr
 
 | Dependency | Version | Notes |
 |---|---|---|
-| DeepSeek Harness | `>=0.2.2-rc.3 <0.4.0` | Declared in `engines.dsh`; install and startup refuse an unsatisfying range |
+| DeepSeek Harness | `^0.3.0-rc.2` | Declared in `engines.dsh`; install and startup refuse an unsatisfying range |
 | In-box DSH plugins | shipped with the DSH version above | No out-of-tree plugin is required |
 | TeX Live (optional) | any current release | `xelatex` for Chinese, `pdflatex` for English, `latexmk` and `biber`/`bibtex` recommended |
 | CJK fonts (optional) | Noto CJK or Fandol | Fandol ships with `texlive-lang-chinese` |

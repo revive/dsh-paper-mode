@@ -44,7 +44,7 @@ Copy the templates beside the manuscript rather than editing them in place: `tem
 
 ## 5. Check the PDF, not just the log
 
-- Compile, then inspect the PDF: use `office_render` when it is available, otherwise `pdfinfo`, `pdffonts`, and page count from the shell.
+- Compile, then inspect the PDF: use `document_render` when it is available, otherwise `pdfinfo`, `pdffonts`, and page count from the shell.
 - Check page limit, figure and table placement, orphan and widow lines, header and footer, reference formatting, embedded fonts, hyperlinks, page size (A4 vs US Letter), and Chinese glyph coverage.
 - For a submission package, follow `references/submission.md`: anonymization, source bundle contents, clean-room recompile, and venue declarations.
 

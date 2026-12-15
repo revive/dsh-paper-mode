@@ -1,7 +1,7 @@
 # dsh-paper-mode
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.3%20%3C0.4.0-4b32c3)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-%5E0.3.0--rc.2-4b32c3)](https://github.com/deepseek-ai/deepseek-harness)
 [![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX%20%7C%20pdfLaTeX%20%7C%20LuaLaTeX-008080)](skills/latex-paper/SKILL.md)
 [![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)](#平台与-shell)
 
@@ -102,7 +102,7 @@ TeX 工具链**不随模式安装**；模式会探测本机已装内容，并告
 
 | 依赖 | 版本 | 说明 |
 |---|---|---|
-| DeepSeek Harness | `>=0.2.2-rc.3 <0.4.0` | 写在 `engines.dsh`；安装与启动时校验，不满足会被拒绝 |
+| DeepSeek Harness | `^0.3.0-rc.2` | 写在 `engines.dsh`；安装与启动时校验，不满足会被拒绝 |
 | DSH 自带插件 | 随上述 DSH 版本 | 不需要任何外部插件 |
 | TeX Live（可选） | 任意当前版本 | 中文用 `xelatex`，英文用 `pdflatex`，建议装 `latexmk` 与 `biber`/`bibtex` |
 | 中文字体（可选） | Noto CJK 或 Fandol | Fandol 随 `texlive-lang-chinese` 提供 |

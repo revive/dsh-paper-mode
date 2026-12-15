@@ -6,7 +6,7 @@ This bundle contains no runtime npm dependencies. It ships one Cordis patch, one
 
 | Requirement | Version / note | Enforced by |
 |---|---|---|
-| DeepSeek Harness | `>=0.2.2-rc.3 <0.4.0` (`engines.dsh`) | `dsh plugin add` and profile startup refuse an unsatisfying range |
+| DeepSeek Harness | `^0.3.0-rc.2` (`engines.dsh`) | `dsh plugin add` and profile startup refuse an unsatisfying range |
 | Node.js | 24.x for development and CI; the DSH runtime owns the production range | CI workflow (`.github/workflows/ci.yml`); this bundle ships no Node runtime code |
 | pnpm | 11.5.3 (declared in `packageManager`) | CI and `dsh plugin` profile management |
 | Shell | bash on Linux and macOS, PowerShell on Windows | platform-gated rows in `cordis.patch.yml` |
@@ -31,7 +31,7 @@ The preset's plugin rows are all in-box packages of the DSH installation; no out
 | `tool-todo` | `@deepseek-ai/dsh-tool-todo` | Track stage progress | — |
 | `tool-web` | `@deepseek-ai/dsh-tool-web` | Verify literature and fetch sources | needs a configured DSH search provider |
 | `present` | `@deepseek-ai/dsh-tool-present` | Declare deliverables | — |
-| `tool-office` | `@deepseek-ai/dsh-tool-office` | Render PDF/docx, convert, inspect layout | — |
+| `tool-document` | `@deepseek-ai/dsh-tool-document` | Render PDF/docx, convert, inspect layout | — |
 
 ## Host services the preset expects
 
@@ -42,19 +42,19 @@ The preset declares child plugins but provides no host services itself. The `dsh
 | `tools` | every `tool-*` row, `present` |
 | `systemPrompt` | `persona`, shell/file/web/todo/delegation rows |
 | `workingDirectory` | file, job, office, skill, subagent, present rows |
-| `fs` | `tool-fs`, `present`, `tool-office` |
+| `fs` | `tool-fs`, `present`, `tool-document` |
 | `shell`, `shellEnv` | `tool-bash` |
 | `subprocess` | `tool-fs-search` (bundled ripgrep) |
 | `jobs` | `tool-jobs` |
 | `skills` | `skill-filesystem`, `tool-skill` |
-| `agents` | `agent-instructions`, `time-context`, `tool-skill`, `tool-present`, `tool-office`, `tool-subagent-control` |
+| `agents` | `agent-instructions`, `time-context`, `tool-skill`, `tool-present`, `tool-document`, `tool-subagent-control` |
 | `sessionProjections` | `time-context`, `tool-todo`, `tool-subagent` |
 | `userQuestions` | `tool-ask-user` |
 | `web` | `tool-web` (requires a configured search provider) |
 | `subagents`, `workflowEngine` | the `delegation` group |
 | `commands`, `compaction` | the `compaction` group |
 
-`officeKit`, `attachments`, and `llm` are read at call time by `tool-office`; when the host lacks them, that call fails with a clear error and the preset still mounts.
+`officeKit`, `attachments`, and `llm` are read at call time by `tool-document`; when the host lacks them, that call fails with a clear error and the preset still mounts. The `document_*` tools are the renamed `office_*` tools: the package moved from `dsh-tool-office` to `dsh-tool-document` in DSH 0.2.3-alpha.2, and the `office` activation skill keeps its name.
 
 ## External tools (optional, detected at run time)
 
@@ -85,7 +85,8 @@ Office rendering and docx conversion use the LibreOffice kit shipped inside the 
 
 | Bundle | DSH range | Verified with |
 |---|---|---|
-| 1.2.x | `>=0.2.2-rc.3 <0.4.0` | 0.2.2-rc.3 (CI floor) |
+| 1.5.x | `^0.3.0-rc.2` | 0.3.0-rc.2 (CI floor) |
+| 1.2.x–1.4.x | `>=0.2.2-rc.3 <0.4.0` | 0.2.2-rc.3 |
 | 1.0.x–1.1.x | `>=0.2.2-rc.3 <0.4.0` | 0.2.2-rc.3 (manual) |
 
 When a new DSH release changes a plugin name, config schema, or preset behavior, update the patch, run `pnpm run check`, install into a throwaway profile, create a session, and verify the tool catalog before widening `engines.dsh`.
