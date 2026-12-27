@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-27
+
+### Changed
+
+- **Requires DSH `^0.4.0-rc.1`.** `engines.dsh` moved from `^0.3.0-rc.2`; the 1.5 range rejects a 0.4 prerelease. Users on DSH 0.3.x stay on 1.5.0.
+- **The workflow tool is gone.** DSH 0.3.0-rc.3 removed `@deepseek-ai/dsh-workflow-ptc`, `@deepseek-ai/dsh-tool-workflow`, their engine, and the `workflowEngine` isolation. The two rows and the `delegation` group that carried them are removed; `tool-subagent-control`, `tool-subagent`, and `tool-subagent-fork` are now flat rows, matching the shipped standard preset. Subagents remain the way to run parallel literature sweeps, chapter drafts, and independent review.
+- The dependency matrix, both READMEs, and the detail pages drop "workflow" from the tool list and describe the subagent rows instead of the delegation group.
+- `scripts/check-bundle.mjs` now walks into `cordis:group` rows when resolving packages. The workflow rows sat inside a group, so the previous check resolved only top-level rows and reported one error (the version range) where there were three.
+
+### Verified
+
+- Every row, including nested group rows, resolves against 0.4.0-rc.1; `engines.dsh` accepts it; the standard-preset comparison reports no row this preset names missing from the shipped set.
+- The configuration fields this preset sets all still exist in 0.4.0-rc.1: `tool-fs.applyPatch`, `tool-fs-search.sampleOverCapGlobResults`, `skill-filesystem.customSkillDirs`, `tool-todo.allowParallelInProgress`, `tool-web.fetch`/`searchTimeoutMs`, `compaction-tool-result-pruner.thresholdChars`/`headChars`/`tailChars`, `tool-subagent.provider`/`toolName`/`modelSelection`/`modelDiscovery`, `tool-subagent-control.interrupt`.
+- Upgrade guides applied: `v0.3.0-rc.3/workflow-ralph-removal`. Checked and not applicable: `compaction-basic-retain-keys` and `compaction-pressure-trigger` (this preset sets no compaction config), `subagent-results` (no `outputSchema`), `tool-registry-selector` and `agent-tool-presentation` (never mounted), `cordis-std-timer`, `workspace-*`, `session-*`, `forge-*`, `cua-*`, `pi-ai-*`, and the client UI items (surfaces this preset does not touch).
+- An isolated profile installs the 1.6.0 tarball on 0.4.0-rc.1 and starts with no refusal.
+
 ## [1.5.0] - 2026-12-15
 
 ### Changed
@@ -91,6 +107,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - Initial public snapshot of the paper-writing preset: a standing Chinese methodology prompt, 17 plugin rows, Chinese and English Plugins-page locale files, an icon, and the MIT license.
 
+[1.6.0]: https://github.com/revive/dsh-paper-mode/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/revive/dsh-paper-mode/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/revive/dsh-paper-mode/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/revive/dsh-paper-mode/compare/v1.2.1...v1.3.0

@@ -33,7 +33,7 @@ The standing prompt is organized by writing stage:
 - The bundled `paper-decisions` skill: an append-only decision log and a living theory map kept in the paper repository, with a read-before-write loop and a conflict-check procedure
 - Office skills plus Office render/convert for docx delivery and PDF layout inspection
 - Todo list, user questions, working directory, deliverable presentation
-- Subagents and workflow for parallel literature sweeps, chapter drafts, and independent review
+- Subagents for parallel literature sweeps, chapter drafts, and independent review
 
 ## Use
 

@@ -98,7 +98,18 @@ else {
 }
 
 const plugins = presets[0]?.config?.plugins ?? []
-const pluginNames = plugins.map(row => row?.name).filter(name => typeof name === 'string')
+
+// Group rows (cordis:group) keep their children in `config`; walk into them so a
+// package removed from DSH that sits inside a group is still caught.
+function collectRowNames(rows) {
+  const names = []
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (typeof row?.name === 'string') names.push(row.name)
+    if (row?.group === true && Array.isArray(row.config)) names.push(...collectRowNames(row.config))
+  }
+  return names
+}
+const pluginNames = collectRowNames(plugins)
 const persona = plugins.find(row => row?.id === 'persona')
 if (typeof persona?.config?.prefix !== 'string' || persona.config.prefix.length < 500) fail(`${patchPath}: persona.prefix is missing or too short`)
 else pass(`persona.prefix ${persona.config.prefix.length} chars`)
